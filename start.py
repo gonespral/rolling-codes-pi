@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# -*- coding: utf-8 -*-
+
 ##########################################
 #   ----------Y A R D R A G E----------  #
 #   Author: Gon Nespral (@gonespral)     #
@@ -12,6 +14,7 @@ import sys
 import os
 from rflib import *
 import time
+from RESOURCES import ascii_art
 
 #CONFIG
 freq = 868.4e6 #Hz
@@ -22,7 +25,7 @@ packet_length = 159 #Bits
 repeat = 10
 max_samples = 1000000
 debug = True
-super_debug = False #Lots of ugly output
+super_debug = True #Lots of ugly output
 file_size_tresh = 135e3
 preamble = "010101010101010101011111111100000"
 preamble2 = "11111111100000"
@@ -39,9 +42,10 @@ RED = "\033[1;31m"
 GREEN = "\033[0;32m"
 RESET = "\033[0;0m"
 
-#os.system("rm file*")
+os.system("rm file*")
 
 def print_config():
+    print "[!] Make sure rx.py is running and producing raw data"
     print "[?] Freq: " + str(freq) + "Hz"
     print "[?] BaudRate: " + str(baud_rate)
     print "[?] PktLen: " + str(packet_length)
@@ -246,9 +250,11 @@ def start():
 
 if __name__ in '__main__':
     try:
+        ascii_art.title()
         start()
     except KeyboardInterrupt:
         print ""
-        d.setModeIDLE()
+        stop_jam()
         os.system('rm file*')
+        print "[!] You may want to unplug the YS1, in case it's still jamming..."
         exit()

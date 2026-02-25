@@ -1,9 +1,3 @@
-# Royale wit cheese
+Migrated from private bitbucket repo.
 
-This repository has been migrated to GitHub. The new remote URL is:
-
-git@github.com:gonespral/rolling-codes-pi.git
-
-Branch: **main**
-
-Keep collaborating and coding!
+Full project writeup can be found at https://gonespral.github.io/projects/hacking-cars.
